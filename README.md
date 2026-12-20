@@ -35,7 +35,7 @@ flowchart LR
     H -. backpressure .-> L
 ```
 
- All state advances on the rising edge of the system clock. SCK is an output signal, so there are no fabric registers clocked by SCK.
+All state advances on the rising edge of the system clock. SCK is an output signal, so there are no fabric registers clocked by SCK.
 
 | Parameter | Supported configuration |
 | --- | --- |
@@ -77,7 +77,7 @@ Example: a 50 MHz system clock and `CLK_DIV=5` produce a nominal 5 MHz SCK. With
 | 16 / 5 / 4 | 145 | 4,640 | 265 |
 | 32 / 13 / 16 | 181 | 11,584 | 468 |
 
-Local execution checked **752 complete serial words and 20,840 SPI edges** across the five configurations. It exercised rails, alternating patterns, seeded random payloads, each legal chip-select, five invalid-chip transactions, response backpressure and 20 reset scenarios. All five configurations passed Yosys synthesis and structural checks, and a 16-step bounded formal safety test passed on a separate two-bit configuration. [Reproduction and measurement details](docs/verification.md).
+Local execution checked **752 complete serial words and 20,840 SPI edges** across the five configurations. It exercised rails, alternating patterns, seeded random payloads, each legal chip-select, five invalid-chip transactions, response backpressure and 25 reset scenarios. All five configurations passed Yosys synthesis and structural checks, and a 16-step bounded formal safety test passed on a separate two-bit configuration. All seven invalid parameter sets are rejected. [Reproduction and measurement details](docs/verification.md).
 
 ## Design boundaries and next steps
 

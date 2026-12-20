@@ -213,13 +213,18 @@ module spi_master_tb;
             invalid=invalid+1;
         end
 
-        // Abort before the first edge, while clock is high, and discard a
-        // queued response on reset.
+        // Abort before the first edge, while clock is high, during the
+        // post-clock hold, and discard a queued response on reset.
         issue('1,0);
         reset_now();
         issue('1,0);
         repeat(CLK_DIV) tick();
         if(sck!==1'b1) $fatal(1,"Expected active clock before reset");
+        reset_now();
+        issue('1,0);
+        repeat(2*WORD_BITS*CLK_DIV) tick();
+        if(sck!==1'b0 || cs_n===CS_IDLE || rsp_valid!==1'b0)
+            $fatal(1,"Expected post-clock chip-select hold before reset");
         reset_now();
         issue('1,0);
         expect_word('1,'1,0);

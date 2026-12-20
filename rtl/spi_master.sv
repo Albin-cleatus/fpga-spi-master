@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Single-word SPI mode-0 master. All logic is synchronous to clk.
 module spi_master #(
     parameter integer WORD_BITS = 8,
