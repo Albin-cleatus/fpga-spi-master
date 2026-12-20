@@ -1,0 +1,27 @@
+name: SPI verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install HDL tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys make
+      - name: Verify configurations
+        run: make check
+      - name: Generate example waveform
+        run: make wave
+      - name: Upload verification logs and waveform
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spi-verification
+          path: |
+            build/*.log
+            build/*.vcd

@@ -1,0 +1,43 @@
+# SPI master verification record
+
+## Acceptance matrix
+
+| Requirement | Verification approach |
+| --- | --- |
+| SCK idle low, MSB-first mode 0 | Pin-level scoreboard checks CS, clock, transmitted data and every sample edge against command/response test vectors. The testbench deliberately changes MISO after the rising edge to expose a trailing-edge sampling defect. |
+| Divider and framing | Check every system edge, including first half-period setup, trailing edge and post-word CS hold; sweep divider values 1, 2, 3, 5 and 13. |
+| Width and chip selection | Widths 1, 7, 8, 16 and 32, every legal CS in each configuration, non-power-of-two selections and all their invalid encodings. |
+| Command and response contract | Confirm latched inputs can change after acceptance, response holds while stalled, an offered command remains blocked until pending response retires, and a ready sink can consume exactly once. |
+| Reset | Mask both handshakes during reset, abort before first serial edge and during SCK-high phase, clear a pending response, and complete a new transaction afterward. |
+| Synthesizability | Yosys generic mapping, structural `check -assert`, no inferred latches in mapped design. |
+| Bounded safety | Actual two-bit controller, divider 1, three CS, arbitrary binary inputs across 16 steps after initial reset. Check outstanding-command conservation, exclusive chip select, bus idle during response, reset masking and stalled response stability. |
+
+## Local execution record
+
+Executed 21 December 2026 on WSL Ubuntu 24.04: Icarus Verilog 12.0 stable, Yosys 0.33 (git sha1 2584903a060). Both `make check` and `make wave` completed successfully. The simulation uses a fixed xorshift32 seed and reproducible directed words.
+
+| Word bits | Divider | CS count | Completed words | Checked edges | Invalid-selector responses | Reset scenarios | Generic cells |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 136 | 272 | 1 | 4 | 66 |
+| 8 | 2 | 3 | 142 | 2272 | 1 | 4 | 185 |
+| 7 | 3 | 5 | 148 | 2072 | 3 | 4 | 192 |
+| 16 | 5 | 4 | 145 | 4640 | 0 | 4 | 265 |
+| 32 | 13 | 16 | 181 | 11584 | 0 | 4 | 468 |
+| Total | | | 752 | 20840 | 5 | 20 | |
+
+Completed words count full serial transfers checked by the scoreboard, including a response subsequently discarded by reset. Partial aborts are separately covered by reset checks. These counts are functional test counts, not statement or branch coverage. The generic cell counts are tool-dependent, not FPGA LUT counts, timing or area. The example waveform target also ran the 8-bit/divider-4/3-CS setup, producing 142 complete checked words.
+
+The bounded SAT solver reported SUCCESS (no counterexample) for the reset-initialized 16-step proof. The property is a safety check for the indicated configuration and depth. It does not establish unbounded control or data equivalence for every parameter combination.
+
+A local negative-control experiment moved MISO sampling from the rising to the falling edge in a temporary RTL copy without modifying the repository source. The 8-bit testbench rejected the first affected response (`got 00 expected ff`). This demonstrates detection of an incorrect sample-edge implementation.
+
+## Reproduce
+
+```sh
+make check
+make wave
+```
+
+On each run the script saves tool versions, compilation and simulation logs, synthesis reports and the bounded formal solver log in the build directory. The VCD records the complete example testbench. CI runs the same entry points and retains logs and waveforms as an artifact. Inspect the per-configuration synthesis logs for cell counts and the solver transcript for the explicit success message.
+
+For physical FPGA validation, choose the actual target device and slave, derive input/output constraints using that slave's datasheet, verify fitted timing and compare captured SPI frames against the same directed test vectors on a logic analyzer. No physical hardware result is included here.
