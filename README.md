@@ -39,9 +39,9 @@ All state advances on the rising edge of the system clock. SCK is an output sign
 
 | Parameter | Supported configuration |
 | --- | --- |
-| `WORD_BITS` | 1?32 bits; default 8; MSB first |
+| `WORD_BITS` | 1 to 32 bits; default 8; MSB first |
 | `CLK_DIV` | Positive integer; default 4 system clocks per SCK half-period |
-| `CS_COUNT` | 1?16 active-low chip selects; default 2 |
+| `CS_COUNT` | 1 to 16 active-low chip selects; default 2 |
 | `CS_BITS` | Derived minimum selector width, at least 1 bit |
 
 The mode is fixed to CPOL=0 and CPHA=0. SCK idles low. MOSI and the selected CS are established before the first SCK rising edge. MISO is sampled on each rising SCK edge. MOSI advances at the following falling edge. CS stays low for an additional half-period after the last falling edge, then the received word is committed to the response register.
@@ -81,7 +81,7 @@ Local execution checked **752 complete serial words and 20,840 SPI edges** acros
 
 ## Design boundaries and next steps
 
-The controller supports a single word per assertion of CS. SPI modes 1?3, runtime divider changes, variable-width commands, DMA, multiword CS frames and clock-domain crossing clients are outside the current interface. Devices requiring CS-minimum inactive time, MOSI setup/hold or MISO propagation constraints must be checked against their datasheet and the selected FPGA clock/board. A board integration needs pin assignments, input/output delay constraints, voltage-level compatibility and fitted timing analysis. No hardware test, vendor fit, Fmax, power or compliance claim is made.
+The controller supports a single word per assertion of CS. SPI modes 1 to 3, runtime divider changes, variable-width commands, DMA, multiword CS frames and clock-domain crossing clients are outside the current interface. Devices requiring CS-minimum inactive time, MOSI setup/hold or MISO propagation constraints must be checked against their datasheet and the selected FPGA clock/board. A board integration needs pin assignments, input/output delay constraints, voltage-level compatibility and fitted timing analysis. No hardware test, vendor fit, Fmax, power or compliance claim is made.
 
 ## Repository guide
 
