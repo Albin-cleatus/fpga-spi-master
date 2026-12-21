@@ -17,7 +17,7 @@ make check
 make wave
 ```
 
-The first target checks five simulation and generic synthesis configurations, plus a bounded protocol safety property. The second generates a waveform at `build/spi_master.vcd` for inspection with GTKWave or another VCD viewer. Simulation, formal and synthesis logs are retained under `build/` and uploaded by CI.
+The first target checks five simulation and generic synthesis configurations, plus a bounded formal transaction model. The second generates a waveform at `build/spi_master.vcd` for inspection with GTKWave or another VCD viewer. Simulation, formal and synthesis logs are retained under `build/` and uploaded by CI.
 
 ## Architecture
 
@@ -77,7 +77,7 @@ Example: a 50 MHz system clock and `CLK_DIV=5` produce a nominal 5 MHz SCK. With
 | 16 / 5 / 4 | 145 | 4,640 | 265 |
 | 32 / 13 / 16 | 181 | 11,584 | 468 |
 
-Local execution checked **752 complete serial words and 20,840 SPI edges** across the five configurations. It exercised rails, alternating patterns, seeded random payloads, each legal chip-select, five invalid-chip transactions, response backpressure and 25 reset scenarios. All five configurations passed Yosys synthesis and structural checks, and a 16-step bounded formal safety test passed on a separate two-bit configuration. All seven invalid parameter sets are rejected. [Reproduction and measurement details](docs/verification.md).
+Local execution checked **752 complete serial words and 20,840 SPI edges** across the five configurations. It exercised rails, alternating patterns, seeded random payloads, each legal chip-select, five invalid-chip transactions, response backpressure and 25 reset scenarios. All five configurations passed Yosys synthesis and structural checks. A 16-step bounded formal check on a two-bit configuration also compares exact transaction timing, chip selection, MSB-first transmit bits, rising-edge receive bits, and response contents with an independent clock-age model. All seven invalid parameter sets are rejected. [Reproduction and measurement details](docs/verification.md).
 
 ## Design boundaries and next steps
 
