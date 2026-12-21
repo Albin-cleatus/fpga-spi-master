@@ -1,6 +1,6 @@
 # SPI mode-0 master
 
-[![SPI verification](https://github.com/Albin-cleatus/trial-3/actions/workflows/verify.yml/badge.svg)](https://github.com/Albin-cleatus/trial-3/actions/workflows/verify.yml)
+[![SPI verification](https://github.com/Albin-cleatus/fpga-spi-master/actions/workflows/verify.yml/badge.svg)](https://github.com/Albin-cleatus/fpga-spi-master/actions/workflows/verify.yml)
 
 A synthesizable, single-clock SystemVerilog SPI controller with configurable word width, clock division and multiple active-low chip selects. A ready/valid command interface accepts an entire transmit word. A buffered response remains available under downstream backpressure. The core is suitable for learning and evaluating digital peripheral controller design, independent simulation and FPGA synthesis.
 
@@ -11,8 +11,8 @@ Use Linux or WSL with Python 3, Icarus Verilog and Yosys.
 ```sh
 sudo apt-get update
 sudo apt-get install -y python3 make iverilog yosys
-git clone https://github.com/Albin-cleatus/trial-3.git
-cd trial-3
+git clone https://github.com/Albin-cleatus/fpga-spi-master.git
+cd fpga-spi-master
 make check
 make wave
 ```
