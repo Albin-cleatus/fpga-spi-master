@@ -17,7 +17,7 @@ make check
 make wave
 ```
 
-The first target checks five simulation and generic synthesis configurations, plus a bounded formal transaction model. The second generates a waveform at `build/spi_master.vcd` for inspection with GTKWave or another VCD viewer. Simulation, formal and synthesis logs are retained under `build/` and uploaded by CI.
+The first target checks five simulation and generic synthesis configurations, a bounded formal transaction model, and the Basys 3 loopback wrapper simulation and Artix-7 technology mapping. The second generates a waveform at `build/spi_master.vcd` for inspection with GTKWave or another VCD viewer. Simulation, formal and synthesis logs are retained under `build/` and uploaded by CI.
 
 ## Architecture
 
@@ -81,7 +81,7 @@ Local execution checked **752 complete serial words and 20,840 SPI edges** acros
 
 ## Design boundaries and next steps
 
-The controller supports a single word per assertion of CS. SPI modes 1 to 3, runtime divider changes, variable-width commands, DMA, multiword CS frames and clock-domain crossing clients are outside the current interface. Devices requiring CS-minimum inactive time, MOSI setup/hold or MISO propagation constraints must be checked against their datasheet and the selected FPGA clock/board. A board integration needs pin assignments, input/output delay constraints, voltage-level compatibility and fitted timing analysis. No hardware test, vendor fit, Fmax, power or compliance claim is made.
+The controller supports a single word per assertion of CS. SPI modes 1 to 3, runtime divider changes, variable-width commands, DMA, multiword CS frames and clock-domain crossing clients are outside the current interface. Devices requiring CS-minimum inactive time, MOSI setup/hold or MISO propagation constraints must be checked against their datasheet and the selected FPGA clock/board. The [Basys 3 lab target](docs/basys3-bringup.md) is a dedicated pin-loopback qualification using a single JA1-to-JA2 jumper, with a 100 MHz clock, 1 MHz nominal SCK, three select outputs, seven self-test commands, sticky LEDs and a watchdog. It does not alter the core. Real slave integration needs device-specific timing constraints, voltage compatibility and verification. No physical hardware test, vendor fit, Fmax, power or compliance claim is made.
 
 ## Repository guide
 
@@ -90,5 +90,6 @@ The controller supports a single word per assertion of CS. SPI modes 1 to 3, run
 - [Bounded formal property](formal/spi_protocol.sv)
 - [Verification runner](scripts/verify.py)
 - [Verification record](docs/verification.md)
+- [Basys 3 wiring, implementation and lab acceptance](docs/basys3-bringup.md)
 
 Project direction and ownership belong to Albin Cleatus. The implementation, tests and documentation were developed with Codex assistance. Distributed under the [MIT License](LICENSE).
