@@ -59,7 +59,7 @@ def main():
          "sat -seq 16 -set-at 1 rst 1 -prove-skip 1 -prove ok 1 -verify -timeout 60"],
         BUILD / "protocol_bounded.log",
     )
-    print("PASS bounded protocol safety (16 steps from reset, width=2, divider=1, CS=3)")
+    print("PASS bounded exact transaction timing/data and protocol safety (16 steps from reset, width=2, divider=1, CS=3)")
     for width, divider, selects in CONFIGURATIONS:
         label = f"w{width}_d{divider}_cs{selects}"
         parameters = {"WORD_BITS": width, "CLK_DIV": divider, "CS_COUNT": selects}
